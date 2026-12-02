@@ -1,0 +1,14 @@
+# Arquivos que NÃO são enviados ao Docker como contexto de build.
+# Quanto menor o contexto, mais rápido o "docker build".
+
+# Saída de compilação local (o JAR é gerado dentro do estágio "builder").
+target/
+# Metadados de controle de versão e de IDEs.
+.git/
+.gitignore
+.idea/
+.vscode/
+# Documentação Markdown na raiz (README, guias) não é necessária na imagem.
+*.md
+# Exceção explícita: o ZIP do Javadoc PRECISA estar no contexto (usado no estágio 2).
+!docs/jdk-25*_doc-all.zip

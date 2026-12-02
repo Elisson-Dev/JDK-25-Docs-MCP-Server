@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  =====================================================================================
+  pom.xml - MCP Server de Documentação do JDK 25
+  Define a versão do Java, as dependências e o empacotamento do JAR executável.
+  =====================================================================================
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <!--
+      Herda do Spring Boot Starter Parent: fornece versões compatíveis de centenas de
+      bibliotecas (Jackson, Tomcat, JUnit, AssertJ, Caffeine...) e configura os plugins
+      Maven (compiler, surefire, jar) com padrões sensatos.
+    -->
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>3.5.7</version>
+        <relativePath/>
+    </parent>
+
+    <groupId>com.dev.mcp</groupId>
+    <artifactId>jdk25-mcp-server</artifactId>
+    <version>1.0.0</version>
+    <name>JDK 25 Docs MCP Server</name>
+    <description>Model Context Protocol (MCP) server in Java 25 exposing official JDK 25 Javadoc over HTTP/SSE</description>
+
+    <properties>
+        <!-- Compila com recursos do Java 25 (ex.: variáveis sem nome "_" e Sequenced Collections). -->
+        <java.version>25</java.version>
+        <maven.compiler.release>25</maven.compiler.release>
+        <!-- Versão GA do Spring AI que fornece o starter do MCP Server. -->
+        <spring-ai.version>1.0.3</spring-ai.version>
+        <jsoup.version>1.18.3</jsoup.version>
+    </properties>
+
+    <!--
+      BOM (Bill of Materials) do Spring AI: alinha as versões de todos os módulos spring-ai-*,
+      permitindo declarar as dependências abaixo sem <version>.
+    -->
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>org.springframework.ai</groupId>
+                <artifactId>spring-ai-bom</artifactId>
+                <version>${spring-ai.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+
+    <dependencies>
+        <!-- Spring MVC + Tomcat embutido: camada HTTP onde ficam os endpoints /sse e /mcp/message. -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-web</artifactId>
+        </dependency>
+        <!--
+          Spring AI MCP Server sobre WebMVC: implementa o protocolo MCP (JSON-RPC 2.0) e o
+          transporte SSE, além de registrar automaticamente os beans ToolCallbackProvider.
+          Observação: no Spring AI 1.0 GA o artifactId mudou de
+          "spring-ai-mcp-server-webmvc-spring-boot-starter" para "spring-ai-starter-mcp-server-webmvc".
+        -->
+        <dependency>
+            <groupId>org.springframework.ai</groupId>
+            <artifactId>spring-ai-starter-mcp-server-webmvc</artifactId>
+        </dependency>
+
+        <!-- Jsoup: lê o HTML do Javadoc e permite navegar nele com seletores CSS. -->
+        <dependency>
+            <groupId>org.jsoup</groupId>
+            <artifactId>jsoup</artifactId>
+            <version>${jsoup.version}</version>
+        </dependency>
+
+        <!-- Caffeine: cache em memória (LRU/W-TinyLFU) do Markdown já gerado. Versão gerenciada pelo Spring Boot. -->
+        <dependency>
+            <groupId>com.github.ben-manes.caffeine</groupId>
+            <artifactId>caffeine</artifactId>
+        </dependency>
+
+        <!-- Testes: JUnit 5, AssertJ, Mockito e suporte a @SpringBootTest. -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <!--
+              Reempacota o JAR como "fat jar" executável (java -jar app.jar), incluindo todas
+              as dependências em BOOT-INF/lib. É esse JAR que o Dockerfile copia.
+            -->
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+            </plugin>
+        </plugins>
+    </build>
+</project>

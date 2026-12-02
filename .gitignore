@@ -1,0 +1,11 @@
+# Saída do Maven (classes compiladas, JAR, relatórios de teste).
+target/
+# Arquivos de IDEs e do sistema operacional.
+.idea/
+*.iml
+.vscode/
+.DS_Store
+# O ZIP oficial do Javadoc (~57 MB) não deve ser versionado; cada desenvolvedor o baixa.
+docs/*.zip
+# Mantém a pasta docs/ no repositório.
+!docs/.gitkeep

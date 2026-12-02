@@ -1,0 +1,4 @@
+# Coloque aqui o arquivo oficial do Javadoc do JDK 25 antes de executar "docker build".
+# Qualquer versão de patch é aceita, desde que siga o padrão jdk-25*_doc-all.zip
+# (ex.: jdk-25_doc-all.zip ou jdk-25.0.5.0.2_doc-all.zip).
+# O ZIP é ignorado pelo Git (ver .gitignore).

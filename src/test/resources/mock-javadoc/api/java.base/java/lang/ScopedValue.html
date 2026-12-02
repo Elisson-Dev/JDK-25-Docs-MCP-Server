@@ -1,0 +1,86 @@
+<!DOCTYPE HTML>
+<!--
+  FIXTURE DE TESTE: imita a estrutura HTML do Javadoc oficial do JDK 25.
+  Usado por JavadocServiceTest e McpServerIntegrationTest (jdk.docs.path=src/test/resources/mock-javadoc/api).
+  Mantenha as classes CSS (summary-table, col-first, col-last, class-description, type-signature,
+  method-details, detail, member-signature, block, notes) iguais às do Javadoc real, pois o
+  JavadocParser depende delas.
+-->
+<html lang="en">
+<head><title>ScopedValue (Java SE 25 &amp; JDK 25)</title></head>
+<body>
+<main role="main">
+  <div class="header">
+    <div class="sub-title"><span class="module-label-in-type">Module</span>&nbsp;<a href="#">java.base</a></div>
+    <div class="sub-title"><span class="package-label-in-type">Package</span>&nbsp;<a href="#">java.lang</a></div>
+    <h1 title="Class ScopedValue" class="title">Class ScopedValue&lt;T&gt;</h1>
+  </div>
+
+  <section class="class-description" id="class-description">
+    <div class="type-signature">
+      <span class="modifiers">public final class </span>
+      <span class="element-name type-name-label">ScopedValue&lt;T&gt;</span>
+      <span class="extends-implements">extends Object</span>
+    </div>
+    <div class="block">
+      <p>A value that may be safely and efficiently shared to methods without using method parameters.</p>
+      <p>Example usage:</p>
+      <pre><code>private static final ScopedValue&lt;String&gt; USER = ScopedValue.newInstance();
+ScopedValue.where(USER, "alice").run(() -&gt; process());</code></pre>
+    </div>
+    <dl class="notes">
+      <dt>Since:</dt>
+      <dd>25</dd>
+    </dl>
+  </section>
+
+  <section class="method-details" id="method-detail">
+    <h2>Method Details</h2>
+    <ul class="member-list">
+      <li>
+        <section class="detail" id="newInstance()">
+          <h3>newInstance</h3>
+          <div class="member-signature">
+            <span class="modifiers">public static</span>&nbsp;<span class="type-parameters">&lt;T&gt;</span>&nbsp;<span class="return-type">ScopedValue&lt;T&gt;</span>&nbsp;<span class="element-name">newInstance</span>()
+          </div>
+          <div class="block">Creates a scoped value that is initially unbound for all threads.</div>
+          <dl class="notes">
+            <dt>Returns:</dt>
+            <dd>a new <code>ScopedValue</code></dd>
+          </dl>
+        </section>
+      </li>
+      <li>
+        <section class="detail" id="where(java.lang.ScopedValue,T)">
+          <h3>where</h3>
+          <div class="member-signature">
+            <span class="modifiers">public static</span>&nbsp;<span class="type-parameters">&lt;T&gt;</span>&nbsp;<span class="return-type">ScopedValue.Carrier</span>&nbsp;<span class="element-name">where</span><wbr><span class="parameters">(ScopedValue&lt;T&gt;&nbsp;key, T&nbsp;value)</span>
+          </div>
+          <div class="block">Creates a new <code>Carrier</code> with a single mapping of a <code>ScopedValue</code> key to a value.</div>
+          <dl class="notes">
+            <dt>Parameters:</dt>
+            <dd><code>key</code> - the scoped value key</dd>
+            <dd><code>value</code> - the value to bind</dd>
+            <dt>Returns:</dt>
+            <dd>a new <code>Carrier</code></dd>
+          </dl>
+        </section>
+      </li>
+      <li>
+        <section class="detail" id="get()">
+          <h3>get</h3>
+          <div class="member-signature">
+            <span class="modifiers">public</span>&nbsp;<span class="return-type">T</span>&nbsp;<span class="element-name">get</span>()
+          </div>
+          <div class="block">Returns the value of the scoped value if bound in the current thread.</div>
+          <dl class="notes">
+            <dt>Throws:</dt>
+            <dd><code>NoSuchElementException</code> - if the scoped value is not bound</dd>
+          </dl>
+        </section>
+      </li>
+    </ul>
+  </section>
+</main>
+</body>
+</html>
